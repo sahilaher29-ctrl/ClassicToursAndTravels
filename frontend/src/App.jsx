@@ -323,23 +323,7 @@ const tourPackages = [
    APP
 ========================================================= */
 
-function App() {
-  if (window.location.pathname === "/admin/login") {
-  return <AdminLogin />;
-}
-
-  if (window.location.pathname === "/admin/bookings") {
-
-  const isAdminLoggedIn =
-    localStorage.getItem("adminLoggedIn") === "true";
-
-  if (!isAdminLoggedIn) {
-    window.location.href = "/admin/login";
-    return null;
-  }
-
-  return <AdminBookings />;
-}
+function HomePage() {
 
  const [selectedDays, setSelectedDays] = useState(
   tourPackages.map(() => "weekday")
@@ -2272,4 +2256,30 @@ Please confirm availability.`;
 }
 
 
+function App() {
+  const currentPath = window.location.pathname;
+
+  // Admin login page
+  if (currentPath === "/admin/login") {
+    return <AdminLogin />;
+  }
+
+  // Admin bookings page
+  if (currentPath === "/admin/bookings") {
+    const isAdminLoggedIn =
+      localStorage.getItem("adminLoggedIn") === "true";
+
+    if (!isAdminLoggedIn) {
+      window.location.replace("/admin/login");
+      return null;
+    }
+
+    return <AdminBookings />;
+  }
+
+  // Main public website
+  return <HomePage />;
+}
+
 export default App;
+
