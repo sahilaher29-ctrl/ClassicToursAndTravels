@@ -2257,7 +2257,8 @@ Please confirm availability.`;
 
 
 function App() {
-  const currentPath = window.location.pathname;
+  const currentPath =
+      window.location.pathname.replace(/\/+$/, "") || "/";
 
   // Admin login page
   if (currentPath === "/admin/login") {
